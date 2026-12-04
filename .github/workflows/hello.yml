@@ -1,0 +1,23 @@
+# Name shown in the GitHub "Actions" tab
+name: Hello World
+
+# When the workflow runs
+on:
+  push:                # every push to any branch
+  workflow_dispatch:   # adds a "Run workflow" button on GitHub
+
+jobs:
+  say-hello:                  # job ID, any name you choose
+    runs-on: ubuntu-latest    # runner: a fresh Linux machine provided by GitHub
+
+    steps:
+      - name: Say hello
+        run: echo "Hello from GitHub Actions!"
+
+      - name: Show runner details
+        run: |
+          echo "Runner OS: $RUNNER_OS"
+          echo "Triggered by: $GITHUB_EVENT_NAME"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Commit: $GITHUB_SHA"
+          python3 --version
